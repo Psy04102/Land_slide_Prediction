@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth² - Landslide Prediction</title>
+  <link rel="stylesheet" href="Land.css">
+  
+<style>
+    .card img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px; /* Optional: adds rounded corners to the video */
+    }
+  </style>
+
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1>Landslide Predictor</h1>
+      <p>“Predicting nature’s moves before they strike <span class="highlight">— turning data into safety.”</span>.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="card">
+      <h2>About the Project</h2>
+      <p>
+        Earth² uses IoT sensors to detect soil moisture and vibrations.  
+        Early warnings can save lives by preventing landslide disasters.
+        The goal is to monitor soil moisture and other relevant environmental parameters, send that data from sensors to an Arduino board, transmit it to a web server, and then display the values on a live website.
+
+        Components Needed:
+        <ul>
+          <li>Moisture sensor (soil moisture sensor)</li>
+          <li>Arduino board (Arduino Uno, NodeMCU)</li>
+          <li>IoT module/WiFi module (ESP8266 if Arduino without WiFi)</li>
+          <li>Web server or cloud platform (Firebase, Thingspeak)</li>
+          <li>HTML, CSS, and JavaScript for the website front-end</li>
+        </ul>
+      </p>
+    </div>
+
+    <div class="card">
+  <h2>Combined View: Thermal & Edge Detection</h2>
+  <img src="http://127.0.0.1:5000/combined_feed" alt="Combined Video Stream">
+</div>
+
+    <div class="card">
+      <h2>Live Sensor Data</h2>
+      <div>
+        <p>Weather: <span id="weather">Loading...</span></p>
+        <p>Moisture: <span id="moisture">-</span></p>
+        <p>Vibration: <span id="vibration">-</span></p>
+        <p>GPS: Lat <span id="gps-lat">-</span>, Lon <span id="gps-lon">-</span></p>
+        <p>Risk Level: <span id="risk">-</span></p>
+      </div>
+      <h3>Alerts</h3>
+      <div id="alerts" style="border: 1px solid #f0f; padding: 10px; max-height: 100px; overflow-y: auto; background: rgba(255,0,255,0.05); color: #f0f;"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h3>Technologies Used</h3>
+      <p>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Arduino Code</span>
+        <span class="tag">IoT Sensor</span>
+        <span class="tag">Moisture Sensor</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>How It Works</h3>
+      <p>
+        Sensors send real-time data to the server, which is analyzed to detect landslide risks.  
+        The system alerts authorities automatically if danger is detected.
+      </p>
+    </div>
+  </aside>
+
+<footer>
+    © 2025 Earth² | Landslide Prediction Project
+  </footer>
+
+  <script>
+    // This function generates fake sensor data
+    function simulateSensorData() {
+      // Simulate moisture from 20% to 95%
+      const moisture = Math.floor(Math.random() * 75) + 20;
+
+      // Simulate vibration. Mostly 0, but with a 10% chance of a spike.
+      const vibration = Math.random() < 0.1 ? Math.floor(Math.random() * 500) + 100 : 0;
+      
+      const weatherOptions = ['Sunny ☀️', 'Partly Cloudy 🌥️', 'Light Rain 🌧️', 'Clear Skies ✨'];
+      const weather = weatherOptions[Math.floor(Math.random() * weatherOptions.length)];
+
+      let risk = 'Low';
+      let alert = null;
+
+      // Simple risk calculation based on simulated data
+      if (moisture > 85 || vibration > 400) {
+        risk = 'High ⚠️';
+        alert = `CRITICAL: Moisture at ${moisture}% and/or high vibration detected!`;
+      } else if (moisture > 70) {
+        risk = 'Moderate';
+        alert = `Warning: Soil moisture has reached ${moisture}%.`;
+      }
+
+      // Return the data in the same format the server would
+      return {
+        weather: weather,
+        moisture: moisture,
+        vibration: vibration,
+        gps: { lat: '10.7345', lon: '76.1312' }, // Coordinates for Cheruthuruthi
+        risk: risk,
+        alert: alert,
+      };
+    }
+
+    // This function updates the HTML with the simulated data
+    function updateDashboard() {
+      const data = simulateSensorData();
+
+      // Update the HTML elements with the new data
+      document.getElementById('weather').innerText = data.weather;
+      document.getElementById('moisture').innerText = data.moisture + '%';
+      document.getElementById('vibration').innerText = data.vibration;
+      document.getElementById('gps-lat').innerText = data.gps.lat;
+      document.getElementById('gps-lon').innerText = data.gps.lon;
+      document.getElementById('risk').innerText = data.risk;
+
+      // Handle alerts
+      const alertsDiv = document.getElementById('alerts');
+      if (data.alert) {
+        const newAlert = document.createElement('p');
+        newAlert.textContent = `${new Date().toLocaleTimeString()}: ${data.alert}`;
+        alertsDiv.prepend(newAlert); // Add the newest alert to the top
+      }
+    }
+
+    // Update the data every 3 seconds (3000 milliseconds)
+    setInterval(updateDashboard, 3000);
+
+    // Update immediately when the page loads for the first time
+    window.onload = updateDashboard;
+  </script>
+
+</body>
+</html>
+
+
+</body>
+</html>
