@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Landslide Risk</title>
+  <style>
+    body { font-family: Arial; background: #111; color: #0f0; }
+    #risk { font-size: 20px; white-space: pre; }
+    .critical { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Live Landslide Monitoring</h2>
+  <pre id="risk">Waiting for data...</pre>
+
+  <script>
+    const riskBox = document.getElementById('risk');
+    const socket = new WebSocket("ws://localhost:8765");
+
+    socket.onmessage = (event) => {
+      let data = JSON.parse(event.data);
+      riskBox.textContent = data.output;
+
+      if (data.output.includes("CRITICAL")) {
+        riskBox.classList.add("critical");
+      } else {
+        riskBox.classList.remove("critical");
+      }
+    };
+  </script>
+</body>
+</html>
